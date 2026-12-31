@@ -1,5 +1,5 @@
 // Brings every <span class="bird"> to life with the shapes in mark.svg, so the mark stays in one file.
-// It expects a <rect> tile, an amber #ffb13d beak, a #f4f1ea ghost and a <circle> eye. Motion is in bird.css.
+// It expects a <rect> tile, a mist #9fb0c3 beak, a #f4f1ea ghost and a <circle> eye. Motion is in bird.css.
 const birds = [...document.querySelectorAll(".bird")];
 
 try {
@@ -19,7 +19,7 @@ try {
     const body = document.createElementNS(svg.namespaceURI, "g");
     body.setAttribute("class", "body");
     body.append(
-      part('[fill="#ffb13d"]', "beak"),
+      part('[fill="#9fb0c3"]', "beak"),
       // The ghost twice: the lower copy shows only the hem and sways
       part('[fill="#f4f1ea"]', "ghost hem"),
       part('[fill="#f4f1ea"]', "ghost top"),

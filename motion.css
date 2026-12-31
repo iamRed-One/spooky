@@ -134,7 +134,7 @@
 
 @keyframes tap {
   50% {
-    box-shadow: 0 0 0 #a86a10;
+    box-shadow: 0 0 0 #5f7185;
     transform: translateY(2px);
   }
 }
@@ -142,7 +142,7 @@
 @keyframes hold {
   15%,
   85% {
-    box-shadow: 0 0 0 #a86a10;
+    box-shadow: 0 0 0 #5f7185;
     transform: translateY(2px);
   }
 }

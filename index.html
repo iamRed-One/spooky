@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Spooky: talk instead of typing, offline, on Windows</title>
+    <meta name="description" content="Hold a key, talk, let go. Your words appear in the Windows app you are using. Speech recognition runs on your own PC, in 73 languages." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://iamred-one.github.io/spooky-voice/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://iamred-one.github.io/spooky-voice/" />
+    <meta property="og:title" content="Spooky: talk instead of typing" />
+    <meta property="og:description" content="Hold a key, talk, let go. Offline dictation for Windows, in 73 languages." />
+    <meta property="og:image" content="https://iamred-one.github.io/spooky-voice/social.png" />
+    <meta property="og:image:alt" content="A small ghost shaped like a bird sits on a key labelled Left Alt." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="mark.svg" />
+    <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="bird.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script src="theme.js"></script>
+    <script type="module" src="bird.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="motion.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="./"><span class="bird"><img src="mark.svg" alt="" /></span>Spooky</a>
+      <nav aria-label="Page">
+        <a href="#details">Details</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <button id="theme" type="button" aria-label="Dark theme" hidden>
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor" />
+        </svg>
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="stage" aria-label="Demo">
+        <canvas id="overlay" aria-hidden="true"></canvas>
+
+        <p class="line" aria-hidden="true"><span>Your words land here</span></p>
+
+        <div class="perch">
+          <span class="bird"><img src="mark.svg" alt="" /></span>
+          <button id="key" type="button" aria-describedby="about-demo">Left Alt</button>
+          <p id="caption" aria-hidden="true">Hold the key to try it</p>
+        </div>
+        <p id="about-demo" class="hidden">
+          Hold to try a demo with sample words. Press once briefly to play it by itself. Escape cancels. The demo does not
+          use your microphone.
+        </p>
+        <p id="status" class="hidden" role="status"></p>
+        <noscript><p class="noscript">The demo needs JavaScript. The rest of the page does not.</p></noscript>
+      </section>
+
+      <section class="intro">
+        <h1>Talk instead of typing.</h1>
+        <p class="lead">
+          Hold Left Alt, talk, let go. Your words appear in the app you are using, and your voice never leaves the PC.
+        </p>
+
+        <div class="get" id="download">
+          <fieldset>
+            <legend class="hidden">Choose your device</legend>
+            <label><input type="radio" name="device" id="windows" checked />Windows</label>
+            <label><input type="radio" name="device" id="android" />Android</label>
+          </fieldset>
+          <div class="sheet for-windows">
+            <dl>
+              <dt>Installer</dt>
+              <dd>3.5 MB</dd>
+            </dl>
+            <a class="button" href="https://github.com/iamRed-One/spooky-voice/releases/latest/download/Spooky-setup.exe">Download</a>
+            <dl class="ruled">
+              <dt>First run</dt>
+              <dd>Downloads your language once, about 30 to 38 MB</dd>
+            </dl>
+            <p class="ruled">The installer is not signed yet, so Windows may show a warning when you open it.</p>
+          </div>
+          <div class="sheet for-android">
+            <dl>
+              <dt>Android</dt>
+              <dd>In progress. There is nothing to download yet.</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet details" id="details" aria-labelledby="details-title">
+        <h2 id="details-title" class="hidden">Details</h2>
+        <ul class="facts">
+          <li><b>Offline</b>After one download</li>
+          <li><b>Private</b>Audio is never saved</li>
+          <li><b>No account</b>Nothing to sign up for</li>
+          <li><b>73 languages</b>Get the one you speak</li>
+        </ul>
+
+        <div class="cell">
+          <h3>One key does it</h3>
+          <dl class="keys">
+            <dt><kbd>Left Alt</kbd> hold</dt>
+            <dd>Talk until you let go</dd>
+            <dt><kbd>Left Alt</kbd> twice</dt>
+            <dd>Talk hands-free</dd>
+            <dt><kbd>Esc</kbd></dt>
+            <dd>Never mind</dd>
+          </dl>
+        </div>
+
+        <div class="cell">
+          <h3>Quick on a slow laptop</h3>
+          <p>About 20 times faster than you can say it, measured on a laptop with a 2-core processor.</p>
+          <dl class="speed">
+            <dt>You talk</dt>
+            <dd><i></i>11 s</dd>
+            <dt>It writes</dt>
+            <dd class="short"><i></i>0.55 s</dd>
+          </dl>
+        </div>
+
+        <div class="cell wide">
+          <h3>It remembers, if you let it</h3>
+          <p>
+            Past dictations are kept as text on your PC, so you can find and copy them again. Keep them for a day, a week, a
+            month, forever, or not at all.
+          </p>
+          <!-- Two files, one shown: the theme button can differ from the system setting -->
+          <img class="shot if-light" src="history-light.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
+          <img class="shot if-dark" src="history-dark.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
+        </div>
+
+        <div class="cell wide">
+          <h3>Most apps, not every wall</h3>
+          <p>
+            It types into most Windows apps: mail, chat, documents, code. It cannot type into apps running as administrator.
+            When it can't type, it copies the text instead, so you can paste it yourself.
+          </p>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">The sound vanishes. The text is yours.</h2>
+        <dl>
+          <dt>Your voice</dt>
+          <dd>Turned into text on your PC, then gone. It is never saved or uploaded.</dd>
+          <dt>Your text</dt>
+          <dd>Kept in the history on your PC for as long as you choose. You can delete one entry, or all of them.</dd>
+          <dt>The network</dt>
+          <dd>Used to download a language from Hugging Face when you pick it. Dictation itself needs no connection.</dd>
+          <dt>This page</dt>
+          <dd>
+            No trackers, no cookies, and the demo does not touch your microphone. If you pick light or dark, your browser
+            remembers it. GitHub hosts the page and logs visitors' IP addresses for security.
+          </dd>
+        </dl>
+      </section>
+
+      <section class="sheet questions" id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions</h2>
+        <details>
+          <summary>Does it work without internet?</summary>
+          <p>Yes. You need a connection to install it and to download your language. After that you can unplug.</p>
+        </details>
+        <details>
+          <summary>Which languages does it know?</summary>
+          <p id="languages">
+            Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian,
+            Bulgarian, Burmese, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French,
+            Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada,
+            Kazakh, Khmer, Korean, Kurdish, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi,
+            Mongolian, Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak,
+            Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek,
+            Vietnamese.
+          </p>
+        </details>
+        <details>
+          <summary>Does Left Alt still work for everything else?</summary>
+          <p>
+            Yes. If you press another key while holding it, dictation is cancelled and the keys go to your app. You can also
+            choose a different key in the settings.
+          </p>
+        </details>
+        <details>
+          <summary>Is it always listening?</summary>
+          <p>No. It listens while you hold the key, or in hands-free until you press the key again.</p>
+        </details>
+        <details>
+          <summary>When is the Android app coming?</summary>
+          <p>It is in progress. There is no date yet.</p>
+        </details>
+        <details>
+          <summary>Why is it called Spooky?</summary>
+          <p>Say it like “spoke”. You spoke, it types. The ghost turned up later and nobody asked it to leave.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <span class="bird"><img src="mark.svg" alt="" /></span>
+      <nav aria-label="Footer">
+        <a href="#download">Download</a>
+        <a href="https://github.com/iamRed-One/spooky-voice/releases">All releases</a>
+        <a href="#privacy">Privacy</a>
+        <a href="inter-license.txt">Font licence</a>
+      </nav>
+    </footer>
+  </body>
+</html>

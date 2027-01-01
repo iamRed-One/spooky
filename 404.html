@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found: Spooky</title>
+    <!-- GitHub Pages shows this file at any address, so relative files would not load: the styles stay in here. -->
+    <script>
+      try {
+        document.documentElement.style.colorScheme = localStorage.getItem("theme") ?? "";
+      } catch {}
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1rem;
+        box-sizing: border-box;
+        background: light-dark(#fafafa, #0a0a0b);
+        color: light-dark(#161616, #f4f1ea);
+        font: 1.125rem/1.6 "Segoe UI", system-ui, sans-serif;
+        text-align: center;
+        place-content: center;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.25rem, 8vw, 4rem);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Nobody here.</h1>
+      <p>This page does not exist, or it has moved on.</p>
+      <p><a href="/spooky-voice/">Go to the Spooky page</a></p>
+    </main>
+  </body>
+</html>

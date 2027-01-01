@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "build": "node licences.mjs && svelte-check --fail-on-warnings && vite build",
-    "site": "rolldown src/overlay/site.ts --format esm --minify --file ../site/overlay.js",
     "tauri": "tauri"
   },
   "dependencies": {

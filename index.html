@@ -22,9 +22,10 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="bird.css" />
     <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="reaper.css" />
     <script src="theme.js"></script>
     <script type="module" src="bird.js"></script>
-    <script type="module" src="demo.js"></script>
+    <script type="module" src="video.js"></script>
     <script type="module" src="motion.js"></script>
   </head>
   <body>
@@ -45,53 +46,47 @@
     </header>
 
     <main id="main">
-      <section class="stage" aria-label="Demo">
-        <canvas id="overlay" aria-hidden="true"></canvas>
+      <section class="hero">
+        <div>
+          <h1>Talk instead of typing.</h1>
+          <p class="lead">
+            Hold Left Alt, talk, let go. Your words appear in the app you are using, and your voice never leaves the PC.
+          </p>
 
-        <p class="line" aria-hidden="true"><span>Your words land here</span></p>
-
-        <div class="perch">
-          <span class="bird"><img src="mark.svg" alt="" /></span>
-          <button id="key" type="button" aria-describedby="about-demo">Left Alt</button>
-          <p id="caption" aria-hidden="true">Hold the key to try it</p>
-        </div>
-        <p id="about-demo" class="hidden">
-          Hold to try a demo with sample words. Press once briefly to play it by itself. Escape cancels. The demo does not
-          use your microphone.
-        </p>
-        <p id="status" class="hidden" role="status"></p>
-        <noscript><p class="noscript">The demo needs JavaScript. The rest of the page does not.</p></noscript>
-      </section>
-
-      <section class="intro">
-        <h1>Talk instead of typing.</h1>
-        <p class="lead">
-          Hold Left Alt, talk, let go. Your words appear in the app you are using, and your voice never leaves the PC.
-        </p>
-
-        <div class="get" id="download">
-          <fieldset>
-            <legend class="hidden">Choose your device</legend>
-            <label><input type="radio" name="device" id="windows" checked />Windows</label>
-            <label><input type="radio" name="device" id="android" />Android</label>
-          </fieldset>
-          <div class="sheet for-windows">
-            <dl>
-              <dt>Installer</dt>
-              <dd>3.5 MB</dd>
-            </dl>
-            <a class="button" href="https://github.com/iamRed-One/spooky-voice/releases/latest/download/Spooky-setup.exe">Download</a>
-            <dl class="ruled">
-              <dt>First run</dt>
-              <dd>Downloads your language once, about 30 to 38 MB</dd>
-            </dl>
-            <p class="ruled">The installer is not signed yet, so Windows may show a warning when you open it.</p>
+          <div class="get" id="download">
+            <fieldset>
+              <legend class="hidden">Choose your device</legend>
+              <label><input type="radio" name="device" id="windows" checked />Windows</label>
+              <label><input type="radio" name="device" id="android" />Android</label>
+            </fieldset>
+            <div class="sheet for-windows">
+              <dl>
+                <dt>Installer</dt>
+                <dd>3.5 MB</dd>
+              </dl>
+              <a class="button" href="https://github.com/iamRed-One/spooky-voice/releases/latest/download/Spooky-setup.exe">Download</a>
+              <dl class="ruled">
+                <dt>First run</dt>
+                <dd>Downloads your language once, about 30 to 38 MB</dd>
+              </dl>
+              <p class="ruled">The installer is not signed yet, so Windows may show a warning when you open it.</p>
+            </div>
+            <div class="sheet for-android">
+              <dl>
+                <dt>Android</dt>
+                <dd>In progress. There is nothing to download yet.</dd>
+              </dl>
+            </div>
           </div>
-          <div class="sheet for-android">
-            <dl>
-              <dt>Android</dt>
-              <dd>In progress. There is nothing to download yet.</dd>
-            </dl>
+        </div>
+
+        <div class="film">
+          <span class="bird"><img src="mark.svg" alt="" /></span>
+          <!-- The browser's own controls are for pages without scripts -->
+          <video src="spooky.mp4" poster="spooky.webp" width="1600" height="800" preload="none" aria-label="Screen recording: someone talks, and the words appear as text in the app they are using." controls muted loop playsinline></video>
+          <div class="controls" hidden>
+            <button class="small" id="sound" type="button">Turn sound on</button>
+            <button class="small" id="pause" type="button">Play</button>
           </div>
         </div>
       </section>
@@ -128,23 +123,100 @@
           </dl>
         </div>
 
-        <div class="cell wide">
-          <h3>It remembers, if you let it</h3>
-          <p>
-            Past dictations are kept as text on your PC, so you can find and copy them again. Keep them for a day, a week, a
-            month, forever, or not at all.
-          </p>
-          <!-- Two files, one shown: the theme button can differ from the system setting -->
-          <img class="shot if-light" src="history-light.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
-          <img class="shot if-dark" src="history-dark.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
-        </div>
-
-        <div class="cell wide">
+        <div class="cell apps">
           <h3>Most apps, not every wall</h3>
           <p>
             It types into most Windows apps: mail, chat, documents, code. It cannot type into apps running as administrator.
             When it can't type, it copies the text instead, so you can paste it yourself.
           </p>
+        </div>
+
+        <div class="cell history">
+          <div>
+            <h3>It remembers, if you let it</h3>
+            <p>
+              Past dictations are kept as text on your PC, so you can find and copy them again. Keep them for a day, a week, a
+              month, forever, or not at all.
+            </p>
+          </div>
+          <!-- Two files, one shown: the theme button can differ from the system setting -->
+          <img class="shot if-light" src="history-light.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
+          <img class="shot if-dark" src="history-dark.webp" alt="The History screen: a searchable list of dictations, with the full text of one of them beside it." width="1460" height="638" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="reaper" aria-labelledby="reaper-title">
+        <div>
+          <h2 id="reaper-title">Knock, knock.</h2>
+          <p>Hex and OpenWhispr answered. The keyboard is pretending to be out.</p>
+          <button class="small" id="replay" type="button" hidden>Replay</button>
+        </div>
+        <div class="rounds">
+          <svg viewBox="0 0 600 410" role="img" aria-label="A cartoon: Spooky, a small ghost-bird in a black hooded cape with a scythe, has visited two doors. The Hex and OpenWhispr icons lie on the floor and two tiny ghosts float behind. At the third door, which has a keyboard on it, Spooky turns to look at you.">
+            <defs>
+              <!-- The ghost from mark.svg -->
+              <path id="soul" d="M524 196C656 196 736 292 736 416V604C736 720 672 792 604 792C560 792 556 744 512 744C464 744 464 808 408 808C356 808 356 756 308 756C268 756 254 796 212 790C168 784 160 734 196 706C268 650 312 566 312 416C312 292 392 196 524 196Z" />
+              <g id="door">
+                <path class="door" d="M-74 300V56q0-6 6-6H68q6 0 6 6V300z" />
+                <circle class="nail" cy="92" r="4" />
+                <circle class="nail" cx="-58" cy="222" r="6" />
+              </g>
+            </defs>
+            <g class="do-pan">
+              <path class="wall" d="M-180 0H600V300H-180z" />
+              <path class="floor" d="M-180 300H600V410H-180z" />
+              <use href="#door" x="180" />
+              <use href="#door" x="345" />
+              <use href="#door" x="510" />
+
+              <rect class="night" x="446" y="112" width="128" height="74" rx="10" />
+              <path class="do-type" fill="#f4f1ea" d="M456 124h14v13h-14zM492 124h14v13h-14zM528 124h14v13h-14zM483 142h14v13h-14zM519 142h14v13h-14zM478 160h64v13h-64z" />
+              <path class="do-type-2" fill="#f4f1ea" d="M474 124h14v13h-14zM510 124h14v13h-14zM546 124h14v13h-14zM465 142h14v13h-14zM501 142h14v13h-14zM537 142h14v13h-14z" />
+
+              <g class="do-drop">
+                <image href="hex.webp" x="118" y="273" width="124" height="124" transform="rotate(-12 180 335)" />
+              </g>
+              <g class="do-faint">
+                <image href="openwhispr.webp" x="283" y="273" width="124" height="124" transform="rotate(16 345 335)" />
+              </g>
+
+              <g class="do-soul-1">
+                <g transform="translate(70 115) scale(0.1)">
+                  <use class="soul ghost" href="#soul" />
+                  <circle class="night" cx="600" cy="392" r="46" />
+                  <ellipse class="halo" cx="524" cy="110" rx="130" ry="36" />
+                </g>
+              </g>
+              <g class="do-soul-2">
+                <g transform="translate(153 70) scale(0.1)">
+                  <use class="soul ghost" href="#soul" />
+                  <circle class="night" cx="600" cy="392" r="46" />
+                  <ellipse class="halo" cx="524" cy="110" rx="130" ry="36" />
+                </g>
+              </g>
+
+              <g class="do-walk">
+                <path class="do-knock knock" d="M446 128l10-12M452 146h15M446 164l10 12" />
+                <g class="do-peck">
+                  <g transform="translate(205 56) scale(0.27)">
+                    <path class="do-side side mist beak" d="M690 356L852 424Q864 432 852 442L690 500Z" />
+                    <use class="soul ghost" href="#soul" />
+                    <g class="do-front">
+                      <circle class="night" cx="500" cy="400" r="46" />
+                      <path class="mist" d="M536 452H620L586 528Q578 540 570 528Z" />
+                    </g>
+                    <circle class="do-eye night" cx="656" cy="400" r="46" />
+                    <path class="cape" d="M700 262C690 190 600 120 470 118C430 116 390 104 340 84C350 130 330 160 300 210C262 280 268 380 262 450C250 590 200 680 120 760L190 748L214 800L286 742L330 808L400 744L452 800L520 752C560 690 590 620 640 560C520 580 420 500 424 390C428 290 540 232 700 262Z" />
+                    <g class="do-scythe">
+                      <path class="pole" d="M371 840L228 0" />
+                      <path class="blade" d="M218 10C300-70 480-80 640 40C500-10 380 0 238 62Z" />
+                    </g>
+                    <ellipse class="soul ghost" cx="334" cy="600" rx="52" ry="38" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
         </div>
       </section>
 
@@ -159,49 +231,51 @@
           <dd>Used to download a language from Hugging Face when you pick it. Dictation itself needs no connection.</dd>
           <dt>This page</dt>
           <dd>
-            No trackers, no cookies, and the demo does not touch your microphone. If you pick light or dark, your browser
+            No trackers and no cookies, and it never asks for your microphone. If you pick light or dark, your browser
             remembers it. GitHub hosts the page and logs visitors' IP addresses for security.
           </dd>
         </dl>
       </section>
 
-      <section class="sheet questions" id="questions" aria-labelledby="questions-title">
+      <section class="questions" id="questions" aria-labelledby="questions-title">
         <h2 id="questions-title">Questions</h2>
-        <details>
-          <summary>Does it work without internet?</summary>
-          <p>Yes. You need a connection to install it and to download your language. After that you can unplug.</p>
-        </details>
-        <details>
-          <summary>Which languages does it know?</summary>
-          <p id="languages">
-            Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian,
-            Bulgarian, Burmese, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French,
-            Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada,
-            Kazakh, Khmer, Korean, Kurdish, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi,
-            Mongolian, Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak,
-            Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek,
-            Vietnamese.
-          </p>
-        </details>
-        <details>
-          <summary>Does Left Alt still work for everything else?</summary>
-          <p>
-            Yes. If you press another key while holding it, dictation is cancelled and the keys go to your app. You can also
-            choose a different key in the settings.
-          </p>
-        </details>
-        <details>
-          <summary>Is it always listening?</summary>
-          <p>No. It listens while you hold the key, or in hands-free until you press the key again.</p>
-        </details>
-        <details>
-          <summary>When is the Android app coming?</summary>
-          <p>It is in progress. There is no date yet.</p>
-        </details>
-        <details>
-          <summary>Why is it called Spooky?</summary>
-          <p>Say it like “spoke”. You spoke, it types. The ghost turned up later and nobody asked it to leave.</p>
-        </details>
+        <div class="sheet">
+          <details>
+            <summary>Does it work without internet?</summary>
+            <p>Yes. You need a connection to install it and to download your language. After that you can unplug.</p>
+          </details>
+          <details>
+            <summary>Which languages does it know?</summary>
+            <p id="languages">
+              Afrikaans, Albanian, Amharic, Arabic, Armenian, Assamese, Azerbaijani, Bashkir, Belarusian, Bengali, Bosnian,
+              Bulgarian, Burmese, Cantonese, Chinese, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French,
+              Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada,
+              Kazakh, Khmer, Korean, Kurdish, Kyrgyz, Lao, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi,
+              Mongolian, Norwegian, Odia, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Sinhala, Slovak,
+              Slovenian, Spanish, Swedish, Tajik, Tamil, Tatar, Telugu, Thai, Turkish, Turkmen, Ukrainian, Urdu, Uzbek,
+              Vietnamese.
+            </p>
+          </details>
+          <details>
+            <summary>Does Left Alt still work for everything else?</summary>
+            <p>
+              Yes. If you press another key while holding it, dictation is cancelled and the keys go to your app. You can also
+              choose a different key in the settings.
+            </p>
+          </details>
+          <details>
+            <summary>Is it always listening?</summary>
+            <p>No. It listens while you hold the key, or in hands-free until you press the key again.</p>
+          </details>
+          <details>
+            <summary>When is the Android app coming?</summary>
+            <p>It is in progress. There is no date yet.</p>
+          </details>
+          <details>
+            <summary>Why is it called Spooky?</summary>
+            <p>Say it like “spoke”. You spoke, it types. The ghost turned up later and nobody asked it to leave.</p>
+          </details>
+        </div>
       </section>
     </main>
 

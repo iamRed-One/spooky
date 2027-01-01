@@ -1,0 +1,489 @@
+/* Spooky goes door to door. Everything is drawn where it ends up, so the still needs no motion;
+   the keyframes only say where things were before. One 8.5 s clock: 1% is 85 ms.
+   Curves inside keyframes are written out, because var() is ignored there. */
+.reaper {
+  padding-top: 5.5rem;
+}
+
+.reaper p {
+  max-width: 24rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+#replay {
+  margin-top: 1rem;
+}
+
+.rounds .beak {
+  stroke: var(--ghost-edge);
+  stroke-width: 12;
+  stroke-linejoin: round;
+}
+
+.rounds svg {
+  --wall: light-dark(#e4e9ef, #20252c);
+  --floor: light-dark(#cbd4de, #15181d);
+  --door: light-dark(#aebccb, #465363);
+  --door-edge: light-dark(#8497ab, #5f7185);
+  --cape: #111114;
+  --cape-edge: light-dark(#111114, #9fb0c3);
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+}
+
+.wall {
+  fill: var(--wall);
+}
+
+.floor {
+  fill: var(--floor);
+}
+
+.door {
+  fill: var(--door);
+  stroke: var(--door-edge);
+  stroke-width: 3;
+}
+
+.nail,
+.night {
+  fill: var(--night);
+}
+
+.soul {
+  fill: var(--ghost);
+}
+
+.mist {
+  fill: var(--mist);
+}
+
+.halo {
+  fill: none;
+  stroke: var(--door-edge);
+  stroke-width: 24;
+}
+
+.cape {
+  fill: var(--cape);
+  stroke: var(--cape-edge);
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.pole {
+  stroke: #5f7185;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+
+.blade {
+  fill: #dfe6ee;
+  stroke: #5f7185;
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.knock {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* Only seen while it moves */
+.knock,
+.side {
+  opacity: 0;
+}
+
+@media (max-width: 860px) {
+  .reaper {
+    padding-top: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #replay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Waits on the first frame until motion.js sees it */
+  [data-theme] .rounds [class^="do-"] {
+    animation: 8.5s var(--ease-in-out) both paused;
+  }
+
+  [data-theme] .rounds.seen [class^="do-"] {
+    animation-play-state: running;
+  }
+
+  [data-theme] .rounds .do-pan {
+    animation-name: pan;
+  }
+
+  [data-theme] .rounds .do-walk {
+    animation-name: walk;
+  }
+
+  [data-theme] .rounds .do-peck {
+    transform-origin: 345px 270px;
+    animation-name: peck;
+  }
+
+  [data-theme] .rounds .do-scythe {
+    transform-origin: 330px 600px;
+    animation-name: scythe;
+  }
+
+  [data-theme] .rounds .do-drop {
+    transform-origin: 180px 335px;
+    animation-name: drop;
+  }
+
+  [data-theme] .rounds .do-faint {
+    transform-origin: 345px 335px;
+    animation-name: faint;
+  }
+
+  [data-theme] .rounds .do-soul-1 {
+    animation-name: soul-1;
+  }
+
+  [data-theme] .rounds .do-soul-2 {
+    animation-name: soul-2;
+  }
+
+  [data-theme] .rounds .do-side {
+    animation-name: side;
+  }
+
+  [data-theme] .rounds .do-front {
+    animation-name: front;
+  }
+
+  [data-theme] .rounds .do-eye {
+    animation-name: turn;
+  }
+
+  [data-theme] .rounds .do-knock {
+    animation-name: knock;
+  }
+
+  [data-theme] .rounds .do-type {
+    animation-name: type;
+  }
+
+  [data-theme] .rounds .do-type-2 {
+    animation-name: type-2;
+  }
+}
+
+@keyframes pan {
+  0%,
+  40% {
+    transform: translateX(174px);
+  }
+  48%,
+  73% {
+    transform: translateX(80px);
+  }
+  81% {
+    transform: none;
+  }
+}
+
+@keyframes walk {
+  0% {
+    transform: translateX(-640px);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  10%,
+  40% {
+    transform: translateX(-330px);
+  }
+  48%,
+  73% {
+    transform: translateX(-165px);
+  }
+  81% {
+    transform: none;
+  }
+}
+
+/* Knocks with the beak, twice a door; the lunge belongs to the swing */
+@keyframes peck {
+  0%,
+  10%,
+  13.5%,
+  17%,
+  49%,
+  52%,
+  55%,
+  82%,
+  85%,
+  88% {
+    transform: none;
+  }
+  12%,
+  15.5%,
+  50.5%,
+  53.5%,
+  83.5%,
+  86.5% {
+    transform: translateX(8px) rotate(9deg);
+  }
+  23% {
+    transform: translateX(-12px) rotate(-7deg);
+  }
+  26%,
+  28% {
+    transform: translateX(44px) rotate(8deg);
+  }
+  33% {
+    transform: none;
+  }
+  60%,
+  67% {
+    transform: translateX(-12px) rotate(-7deg);
+  }
+  71% {
+    transform: none;
+  }
+}
+
+@keyframes scythe {
+  0%,
+  18% {
+    transform: none;
+  }
+  23% {
+    transform: rotate(-28deg);
+  }
+  26%,
+  28% {
+    transform: rotate(98deg);
+  }
+  34%,
+  55% {
+    transform: none;
+  }
+  /* Raised for nothing */
+  60%,
+  68% {
+    transform: rotate(-28deg);
+  }
+  72% {
+    transform: none;
+  }
+}
+
+/* Hex: knocked off its nail */
+@keyframes drop {
+  0%,
+  24.8% {
+    transform: translateY(-185px) rotate(12deg);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  26.5% {
+    transform: translate(14px, -200px) rotate(38deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  30.5% {
+    transform: rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  32% {
+    transform: translateY(-14px) rotate(3deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  33.5% {
+    transform: none;
+  }
+}
+
+/* OpenWhispr: saw what happened next door, trembles and keels over by itself */
+@keyframes faint {
+  0%,
+  54% {
+    transform: translateY(-185px) rotate(-16deg);
+  }
+  55%,
+  57%,
+  59%,
+  61% {
+    transform: translate(-3px, -185px) rotate(-19deg);
+  }
+  56%,
+  58%,
+  60%,
+  62% {
+    transform: translate(3px, -185px) rotate(-13deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  66% {
+    transform: none;
+  }
+}
+
+@keyframes soul-1 {
+  0%,
+  33% {
+    opacity: 0;
+    transform: translate(58px, 165px);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  36% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 1;
+    transform: translate(58px, 0);
+  }
+  48%,
+  73% {
+    transform: translate(-80px, 0);
+  }
+  81% {
+    transform: none;
+  }
+}
+
+@keyframes soul-2 {
+  0%,
+  66% {
+    opacity: 0;
+    transform: translate(140px, 210px);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  68% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 1;
+    transform: translate(140px, 20px);
+  }
+  81% {
+    transform: none;
+  }
+}
+
+/* The look at you: a side view swaps for a front view */
+@keyframes side {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  91%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes front {
+  0%,
+  90% {
+    opacity: 0;
+  }
+  91%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes turn {
+  0%,
+  89.5% {
+    transform: translate(-56px, -8px);
+  }
+  91.5% {
+    transform: none;
+  }
+}
+
+@keyframes knock {
+  0%,
+  11.5%,
+  13.5%,
+  15%,
+  17%,
+  50%,
+  52%,
+  53%,
+  55%,
+  83%,
+  85%,
+  86%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  15.5%,
+  50.5%,
+  53.5%,
+  83.5%,
+  86.5% {
+    opacity: 1;
+  }
+}
+
+/* Types nervously, then stops dead at the knock */
+@keyframes type {
+  0%,
+  44%,
+  48%,
+  52%,
+  56%,
+  60%,
+  64%,
+  68%,
+  72%,
+  76%,
+  80%,
+  83.5% {
+    transform: none;
+  }
+  46%,
+  50%,
+  54%,
+  58%,
+  62%,
+  66%,
+  70%,
+  74%,
+  78%,
+  82% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes type-2 {
+  0%,
+  46%,
+  50%,
+  54%,
+  58%,
+  62%,
+  66%,
+  70%,
+  74%,
+  78%,
+  82% {
+    transform: none;
+  }
+  48%,
+  52%,
+  56%,
+  60%,
+  64%,
+  68%,
+  72%,
+  76%,
+  80% {
+    transform: translateY(4px);
+  }
+}

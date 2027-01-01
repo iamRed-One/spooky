@@ -9,4 +9,13 @@ const seen = new IntersectionObserver(
   },
   { threshold: 0.4 },
 );
-document.querySelectorAll(".keys, .speed, .cell:has(.shot)").forEach((part) => seen.observe(part));
+document.querySelectorAll(".keys, .speed, .cell:has(.shot), .rounds").forEach((part) => seen.observe(part));
+
+const replay = document.getElementById("replay");
+replay.hidden = false;
+replay.addEventListener("click", () => {
+  for (const part of document.querySelector(".rounds svg").getAnimations({ subtree: true })) {
+    part.currentTime = 0;
+    part.play();
+  }
+});

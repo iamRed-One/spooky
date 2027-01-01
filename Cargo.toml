@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["shared", "desktop/win-input", "desktop/src-tauri"]
+exclude = ["vendor"]
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package.tinyasr]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

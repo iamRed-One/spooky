@@ -1,0 +1,23 @@
+[package]
+name = "tinyasr-voice"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[[bin]]
+name = "tav"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow = "1"
+cpal = "0.18"
+flate2 = "1"
+hound = "3.5"
+sha2 = "0.11"
+tinyasr = { path = "../vendor/tinyasr" }
+# native-tls: the default TLS backend needs a C compiler to build
+ureq = { version = "3", default-features = false, features = ["native-tls"] }

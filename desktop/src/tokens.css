@@ -1,0 +1,26 @@
+/* App.svelte sets color-scheme for a chosen theme; light-dark() follows it. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fafafa, #080808);
+  --panel: light-dark(#ffffff, #161616);
+  --card: light-dark(#f8f8f8, #1c1c1c);
+  --control: light-dark(#ffffff, #242424);
+  --selected: light-dark(#e6e6e6, #2e2e2e);
+  --hover: light-dark(#efefef, #212121);
+  --text: light-dark(#161616, #f5f5f5);
+  --muted: light-dark(#5c5c5c, #a3a3a3);
+  --line: light-dark(#dbdbdb, #282828);
+  --ring: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.13));
+  --accent: light-dark(#4a5d73, #9fb0c3);
+  --danger: light-dark(#b3261e, #ff9c92);
+  --success: light-dark(#157a3a, #4cc27a);
+  --primary: linear-gradient(light-dark(#535353, #6e6e6e), light-dark(#282828, #505050));
+  --key: light-dark(#f3f2ed, #2a2a2a);
+  --key-edge: light-dark(#c4c2ba, #0c0c0c);
+  --tray: light-dark(#dfdfdf, #131313);
+  --switch-off: light-dark(#767676, #8a8a8a);
+  --ghost-edge: light-dark(#161616, transparent);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: "Inter Variable", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}

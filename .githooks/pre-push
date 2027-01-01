@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+(cd desktop && npm run build)
+cargo fmt --check
+cargo clippy --all-targets --no-deps --locked -- -D warnings
+cargo test --locked -- --include-ignored
